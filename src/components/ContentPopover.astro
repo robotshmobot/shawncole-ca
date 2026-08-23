@@ -56,6 +56,10 @@
     const lightboxClose = document.querySelector<HTMLButtonElement>('[data-lightbox-close]')!;
 
     let dataStore: any[] = [];
+    // Pending teardown from closePopover(); cancelled if the user reopens
+    // before the close animation finishes, which would otherwise blank the
+    // newly-opened entry.
+    let closeTimer: ReturnType<typeof setTimeout> | null = null;
 
     const dataEl = document.getElementById('content-data');
     if (dataEl) {
@@ -101,6 +105,11 @@
       if (!contentDiv) return;
 
       const meta = dataStore.find((d: any) => d.id === entryId);
+
+      if (closeTimer !== null) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
 
       body.innerHTML = contentDiv.innerHTML;
       enableImageZoom();
@@ -171,7 +180,8 @@
       overlay.classList.remove('popover-overlay--visible');
       panel.classList.remove('popover-panel--visible');
 
-      setTimeout(() => {
+      closeTimer = setTimeout(() => {
+        closeTimer = null;
         overlay.hidden = true;
         body.innerHTML = '';
         document.body.style.overflow = '';

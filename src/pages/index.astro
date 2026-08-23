@@ -122,8 +122,13 @@ const dataIsland = allContent.map(e => ({
     <ContentTable entries={allContent} />
     <Monogram />
 
+    {/*
+      Pre-rendered popover bodies. `data-nosnippet` keeps this prose out of
+      search result snippets — it does not remove it from the index, since the
+      markup ships in the document. See the note in llms.txt.
+    */}
     {renderedContent.map(({ id, Content }) => (
-      <div id={`content-${id}`} hidden>
+      <div id={`content-${id}`} data-nosnippet hidden>
         <Content />
       </div>
     ))}

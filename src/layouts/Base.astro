@@ -3,9 +3,50 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = 'shawncole.ca' } = Astro.props;
+const {
+  title = 'Shawn Cole',
+  description = 'Shawn Cole is a principal strategist, designer, and researcher with fifteen-plus years across service design, strategy, research, and product — working in automotive, consumer electronics, financial services, e-commerce, and early-stage ventures.',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://shawncole.ca');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/img/og-card.png', site).href;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Shawn Cole',
+  url: site.href,
+  image: ogImage,
+  jobTitle: 'Principal Strategist, Designer & Researcher',
+  description,
+  knowsAbout: [
+    'Service design',
+    'Design strategy',
+    'Strategic foresight',
+    'Design research',
+    'Product design',
+    'Futures thinking',
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/shawnrcole/',
+    'https://medium.com/@shawnrcole',
+    'https://sentientspaces.bandcamp.com/',
+  ],
+};
+
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Shawn Cole',
+  url: site.href,
+  description,
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Shawn Cole' },
+};
 ---
 
 <!doctype html>
@@ -14,6 +55,33 @@ const { title = 'shawncole.ca' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Shawn Cole" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shawn Cole" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shawn Cole — service design, strategy, research and futures" />
+    <meta property="og:locale" content="en_CA" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Shawn Cole — service design, strategy, research and futures" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d2018" media="(prefers-color-scheme: dark)" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(siteSchema)} />
+
     <link rel="icon" href="/sc-favicon.ico" sizes="32x32" />
     <link rel="icon" href="/sc-favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/sc-favicon-apple.png" />
