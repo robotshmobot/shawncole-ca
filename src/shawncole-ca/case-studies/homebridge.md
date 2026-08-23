@@ -4,8 +4,8 @@ description: ""
 context: HomeEquity Bank
 date: 2024-10-01
 tags: []
-image: ""
-alt-text: ""
+image: /img/homebridge_10.jpg
+alt-text: The HomeBridge loan application open on a laptop, showing the Primary Applicant form step.
 executive-summary: |-
   HomeEquity Bank now runs a redesigned origination flow across its entire business, for every loan it originates, and originations grew 60% once it replaced the manual process. The opportunity was already in front of the bank: parents were refinancing to fund their children's down payments, but its application journey was slow, manual, and built for a customer in distress rather than a parent doing something generous on purpose. The venture was scoped to serve the adult child, and research put the parent at the centre instead, because the parent holds the equity, makes the decision, and has to be the one who raises it.
 
@@ -28,13 +28,21 @@ The venture started with the hypothesis of young person can't afford a house, so
 
 The parent has the equity and makes the decision. The parent also has to be the one who suggests it. Children who open the conversation feel like they're begging, or being selfish, or putting their parents' retirement at risk, and plenty of them would rather not buy a house than feel that way. They felt the early-inheritance framing was manipulative, because it asks them to  think about their parents dying for a condo. Not fun.
 
+![The HomeBridge loan origination end-to-end service blueprint](/img/homebridge_09.jpg)
+`The redesigned end-to-end loan origination service.`
+
 So I rebuilt the service around the parent as customer of record, with the family as participant. Both segments stayed in the funnel and the adult child remained a real lead source. In-market data agreed. The right parent was harder to find but converted better as the decision maker, while leads that started with the child fell away at the exact point the child had to go home and raise it. 
+
+![A selection of loan origination screens](/img/homebridge_12.jpg)
 
 The product launched speaking to homeowners 55+ about a living legacy.
 
 ### Unblocked the build so I could answer the harder question
 
 As in most build phases, the pressure on a designer is to produce mockups. Product and engineering had a joruney to build and wanted screens, and I wanted time to go sit with families, because marketing and sales had nothing to work with until somebody understood how this conversation actually happens at the kitchen table.
+
+![A simple design system of components, icons, fonts, and colours](/img/homebridge_11.jpg)
+`The devs said this was good enough`
 
 So I built a design system with specifications and logic flows that product and engineering could keep building against, with real components and defined behaviour instead of waiting on mockups. This understandably kept the build moving and bought me time and space to run the research.
 
@@ -55,6 +63,8 @@ I took the position to the venture board that HomeBridge exists to support a fin
 ### Built the flow, and the role that carries the research
 
 Anyway, insights die in decks. So we hired a customer success representative and trained her to surface who actually makes the financial decisions, whether the adult child holds outsized influence over the parent's money, whether the parent is deciding emotionally. The question set we provided qualified the lead and flagged potential undue influence before the file could reach underwriting. The role persists on the go-forward team as the HomeBridge Advisor.
+
+![A simplified customer journey map to aid the HomeBridge advisor](/img/homebridge_06.jpg)
 
 Based on all this research and observation, I designed the origination journey end to end as a service blueprint, product design, user testing, handoffs and timing. We built the sales funnel against real causes of dropoff, including leads arriving without usable contact details, unqualified leads reaching a consultation, and applications missing what was needed to determine eligibility. 
 
